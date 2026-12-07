@@ -46,7 +46,7 @@ export const Cta: React.FC = () => {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <a
-              href="https://discord.gg/553fnf7UqW"
+              href="https://discord.gg/qzx5dU478Q"
               target="_blank"
               rel="noreferrer"
               data-slot="glass-button"
@@ -82,7 +82,7 @@ export const Cta: React.FC = () => {
           </div>
 
           <nav className="flex flex-wrap items-center gap-6">
-            <a href="https://discord.gg/553fnf7UqW" target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground">
+            <a href="https://discord.gg/qzx5dU478Q" target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground">
               Discord
             </a>
             <a href="https://x.com/Compiledstudios" target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground">

@@ -94,7 +94,7 @@ export const Process: React.FC = () => {
         </div>
 
         <a
-          href="https://discord.gg/553fnf7UqW"
+          href="https://discord.gg/qzx5dU478Q"
           target="_blank"
           rel="noreferrer"
           data-slot="glass-button"

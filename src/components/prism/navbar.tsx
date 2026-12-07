@@ -45,7 +45,7 @@ export const Navbar: React.FC = () => {
           </button>
 
           <a
-            href="https://discord.gg/553fnf7UqW"
+            href="https://discord.gg/qzx5dU478Q"
             target="_blank"
             rel="noreferrer"
             className="inline-flex shrink-0 items-center justify-center text-xs sm:text-sm font-medium whitespace-nowrap bg-white text-black hover:bg-white/90 h-8 gap-1.5 rounded-full px-3.5 transition-all shadow-[0_0_20px_rgba(255,255,255,0.2)]"
