@@ -5,15 +5,17 @@ import { useReducedMotion } from 'framer-motion';
 const HERO_TIERS = [720, 1080, 1440, 2160] as const;
 type HeroTier = (typeof HERO_TIERS)[number];
 
-// Pick the smallest layer that still covers the viewport (video is scaled 1.12x by CSS).
+// Pick the smallest layer that still covers the viewport. With object-cover the video is drawn
+// max(width, height * 16/9) wide, then scaled 1.12x by CSS.
 const pickHeroTier = (): HeroTier => {
   const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
   const slow = nav.connection?.saveData || /(^|-)2g|3g/.test(nav.connection?.effectiveType ?? '');
   if (slow) return 720;
   const dpr = window.devicePixelRatio || 1;
-  const needed = Math.min(window.innerWidth, window.innerHeight * (16 / 9)) * dpr * 1.12;
+  const needed = Math.max(window.innerWidth, window.innerHeight * (16 / 9)) * dpr * 1.12;
   if (needed <= 1280) return 720;
-  if (needed <= 1920) return 1080;
+  // Phones would ask for 4K on a tall high-DPR screen; cap them to keep the download small.
+  if (needed <= 1920 || window.innerWidth < 768) return 1080;
   if (needed <= 2560) return 1440;
   return 2160;
 };
