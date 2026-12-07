@@ -86,7 +86,7 @@ export const Hero: React.FC = () => {
         {/* Action Button */}
         <div className="rise mt-8 flex flex-wrap items-center justify-center gap-4 [animation-delay:1.1s]">
           <a
-            href="https://discord.gg/553fnf7UqW"
+            href="https://discord.gg/qzx5dU478Q"
             target="_blank"
             rel="noreferrer"
             data-slot="glass-button"
