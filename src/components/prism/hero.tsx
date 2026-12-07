@@ -1,9 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { MessageSquare } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
 
+const HERO_TIERS = [720, 1080, 1440, 2160] as const;
+type HeroTier = (typeof HERO_TIERS)[number];
+
+// Pick the smallest layer that still covers the viewport (video is scaled 1.12x by CSS).
+const pickHeroTier = (): HeroTier => {
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
+  const slow = nav.connection?.saveData || /(^|-)2g|3g/.test(nav.connection?.effectiveType ?? '');
+  if (slow) return 720;
+  const dpr = window.devicePixelRatio || 1;
+  const needed = Math.min(window.innerWidth, window.innerHeight * (16 / 9)) * dpr * 1.12;
+  if (needed <= 1280) return 720;
+  if (needed <= 1920) return 1080;
+  if (needed <= 2560) return 1440;
+  return 2160;
+};
+
 export const Hero: React.FC = () => {
   const reduceMotion = useReducedMotion();
+  const [tier] = useState<HeroTier>(pickHeroTier);
   return (
     <section id="home" data-slot="hero" className="relative flex min-h-svh flex-col overflow-hidden">
       {/* Background Video (Muted, Direct Play, Watermark Cropped) */}
@@ -11,14 +28,15 @@ export const Hero: React.FC = () => {
         {reduceMotion ? (
           <img
             className="h-full w-full object-cover scale-[1.12] origin-center"
-            src="/media/hero-poster.webp"
+            src="/media/hero-v2-poster.webp"
             alt=""
             aria-hidden="true"
           />
         ) : (
           <video
+            key={tier}
             className="h-full w-full object-cover scale-[1.12] origin-center"
-            poster="/media/hero-poster.webp"
+            poster="/media/hero-v2-poster.webp"
             preload="metadata"
             autoPlay
             loop
@@ -27,8 +45,8 @@ export const Hero: React.FC = () => {
             aria-hidden="true"
             tabIndex={-1}
           >
-            <source src="/media/hero-kling.webm" type="video/webm" />
-            <source src="/media/hero-kling.mp4" type="video/mp4" />
+            <source src={`/media/hero-v2-${tier}.webm`} type='video/webm; codecs="vp9"' />
+            <source src={`/media/hero-v2-${tier}.mp4`} type="video/mp4" />
           </video>
         )}
       </div>
